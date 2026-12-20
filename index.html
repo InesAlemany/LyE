@@ -689,7 +689,7 @@ section.blanco+section.blanco{border-top:1px solid rgba(78,107,58,.08)}
       <label><input type="radio" name="bus" value="Sí"><span data-de="Ja">S&iacute;</span></label>
       <label><input type="radio" name="bus" value="No"><span data-de="Nein">No</span></label>
     </fieldset>
-    <label><span data-de="Gibt es etwas, das wir wissen sollten?">&iquest;Alguna cosa que necesitemos saber?</span><input id="f-notas" type="text" placeholder="Opcional" data-de-ph="Optional"></label>
+    <label class="si-viene"><span data-de="Gibt es etwas, das wir wissen sollten?">&iquest;Alguna cosa que necesitemos saber?</span><input id="f-notas" type="text" placeholder="Opcional" data-de-ph="Optional"></label>
     <label class="si-viene"><span data-de="Musikwünsche und persönliche Anliegen?">&iquest;M&uacute;sica y peticiones personales?</span><input id="f-musica" type="text" placeholder="Opcional" data-de-ph="Optional"></label>
     <p id="f-error" role="alert" style="display:none;color:var(--melo);font-size:14px;margin:0 0 10px"></p>
     <button class="env" type="submit" data-de="Antwort senden">Enviar confirmaci&oacute;n</button>
@@ -751,7 +751,7 @@ section.blanco+section.blanco{border-top:1px solid rgba(78,107,58,.08)}
       err.style.display='none';
       var no=noViene();
       var datos={ nombre:g('f-nombre'), email:'', vienes:val('vienes'), acompanante:g('f-acomp'),
-        alergias:no?'':g('f-alergias'), bus:no?'':val('bus'), notas:g('f-notas'), musica:no?'':g('f-musica'), idioma:document.documentElement.lang };
+        alergias:no?'':g('f-alergias'), bus:no?'':val('bus'), notas:no?'':g('f-notas'), musica:no?'':g('f-musica'), idioma:document.documentElement.lang };
       var boton=form.querySelector('.env');
       boton.disabled=true; boton.textContent=M.enviando;
       function listo(){
